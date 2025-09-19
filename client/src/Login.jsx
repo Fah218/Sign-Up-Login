@@ -9,17 +9,16 @@ function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    axios
-      .post("http://localhost:3001/login", { email, password }) // 👈 connect to backend
-      .then((result) => {
-        console.log(result);
-        if (result.data === "Success") {
-          navigate("/home");
-        } else {
-          alert(result.data); // show error message from backend
-        }
-      })
-      .catch((err) => console.log(err));
+    axios.post("http://localhost:8000/login", { email, password })
+  .then((result) => {
+    console.log(result);
+    if (result.data.message === "Success") {
+      navigate("/home");
+    } else {
+      alert(result.data.message);
+    }
+  })
+  .catch((err) => console.log(err));
   };
 
   return (

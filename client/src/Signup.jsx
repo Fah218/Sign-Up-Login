@@ -11,7 +11,7 @@ function Signup() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    axios.post("http://localhost:3001/register", { name,email,password}) // 👈 connect to backend
+    axios.post("http://localhost:8000/register", { name,email,password}) // 👈 connect to backend
       .then((result) => {console.log(result)
       navigate('/home')
       })
